@@ -185,6 +185,7 @@
         .tl-content .tl-time { font-size: 11px; font-weight: 800; color: var(--point-coral); margin-bottom: 8px; display: block; }
         .tl-content .tl-title { font-weight: 950; font-size: 16px; color: #FFFFFF; padding-right: 75px; line-height: 1.4; }
         .tl-content .tl-desc { font-size: 12.5px; color: #D1D1D6; margin-top: 10px; line-height: 1.7; font-weight: 500; }
+        .btn-map { display: inline-block; margin-top: 12px; padding: 8px 16px; background: var(--point-coral); color: white; border-radius: 12px; font-size: 11px; font-weight: 900; text-decoration: none; box-shadow: 0 4px 12px rgba(255, 127, 80, 0.3); }
     </style>
 </head>
 <body id="body-main">
@@ -404,10 +405,10 @@
             const rows = csv.split(/\r?\n/).map(r => r.split(',').map(c => c.replace(/"/g, '').trim()));
             const data = {};
             for (let i = 1; i < rows.length; i++) {
-                const [day, main, sub, time, title, desc] = rows[i];
+                const [day, main, sub, time, title, desc, link] = rows[i];
                 if (!day) continue;
                 if (!data[day]) data[day] = { dayNum: day, main, sub, items: [] };
-                data[day].items.push({ time, title, desc });
+                data[day].items.push({ time, title, desc, link: link || "" });
             }
             scheduleData = data;
             localStorage.setItem('cached_plan_obj', JSON.stringify(data));
@@ -459,7 +460,8 @@
                     bizStatusHtml = isOpen ? '<div class="biz-status biz-open">영업 중</div>' : '<div class="biz-status biz-closed">영업 종료</div>';
                     cleanDesc = cleanDesc.replace(/\(영업:\d{1,2}:\d{2}-\d{1,2}:\d{2}\)|영업:\d{1,2}:\d{2}-\d{1,2}:\d{2}/g, '').trim();
                 }
-                return `<div style="position:relative; padding-left:35px; padding-bottom:35px;"><div style="position:absolute; left:6px; top:22px; bottom:0; width:1.5px; background:rgba(0,0,0,0.1);"></div><div style="position:absolute; left:0; top:8px; width:12px; height:12px; border-radius:50%; background:var(--point-coral); box-shadow:0 0 12px var(--point-coral);"></div><div class="tl-content">${bizStatusHtml}<span class="tl-time">${item.time}</span><div class="tl-title">${item.title}</div><div class="tl-desc">${cleanDesc.replace(/\n/g, '<br>')}</div></div></div>`;
+                const mapBtn = item.link ? `<a href="${item.link}" target="_blank" class="btn-map">📍 길찾기 〉</a>` : '';
+                return `<div style="position:relative; padding-left:35px; padding-bottom:35px;"><div style="position:absolute; left:6px; top:22px; bottom:0; width:1.5px; background:rgba(0,0,0,0.1);"></div><div style="position:absolute; left:0; top:8px; width:12px; height:12px; border-radius:50%; background:var(--point-coral); box-shadow:0 0 12px var(--point-coral);"></div><div class="tl-content">${bizStatusHtml}<span class="tl-time">${item.time}</span><div class="tl-title">${item.title}</div><div class="tl-desc">${cleanDesc.replace(/\n/g, '<br>')}</div>${mapBtn}</div></div>`;
             }).join('');
             document.getElementById('day-panel').classList.add('open'); 
             document.getElementById('panel-overlay').style.display = 'block';
