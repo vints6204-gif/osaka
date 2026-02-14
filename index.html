@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>오사카 프리미엄 가이드✈️</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        
+        :root { 
+            --bg-main: #F2F4F7;
+            --bg-sub: #FFFFFF;
+            --point-coral: #FF7F50; 
+            --point-navy: #1A237E;  
+            --text-main: #1D1D1F;
+            --text-sub: #86868B;
+            --card-white: #FFFFFF;
+            --vj-red: #E31E24;
+            --glass: rgba(255, 255, 255, 0.75);
+            --shadow: 0 12px 40px rgba(0,0,0,0.06), 0 4px 10px rgba(0,0,0,0.02);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --smooth-ease: cubic-bezier(0.33, 1, 0.68, 1);
+            --status-green: #34C759;
+            --status-red: #FF3B30;
+            --hot-pink: #FF1493;
+        }
+
+        body.french-chic {
+            --bg-main: #F0FAF7;
+            --bg-sub: #FFFFFF;
+            --point-coral: #00BFA5;
+            --point-navy: #263238;
+            --text-main: #263238;
+            --text-sub: #546E7A;
+            --card-white: rgba(255, 255, 255, 0.95);
+            --glass: rgba(240, 250, 247, 0.8);
+            background: linear-gradient(135deg, #F0FAF7 0%, #E0F2F1 100%);
+        }
+
+        body.starry-night {
+            --bg-main: #020817;
+            --bg-sub: rgba(10, 20, 45, 0.8);
+            --point-coral: #00D1FF;
+            --point-navy: #F8FAFC; 
+            --text-main: #F8FAFC;
+            --text-sub: #94A3B8;
+            --card-white: rgba(15, 23, 42, 0.6);
+            --glass: rgba(2, 8, 23, 0.7);
+            --shadow: 0 20px 50px rgba(0, 209, 255, 0.15);
+            background: radial-gradient(circle at center, #0B1120 0%, #020817 100%);
+            background-attachment: fixed;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 20%, #00D1FF, transparent),
+                radial-gradient(2px 2px at 45% 40%, #fff, transparent),
+                radial-gradient(1.2px 1.2px at 75% 15%, #00D1FF, transparent),
+                radial-gradient(1px 1px at 30% 70%, #fff, transparent);
+            background-size: 350px 350px; animation: twinkle 6s ease-in-out infinite alternate; z-index: -1; opacity: 0.15;
+        }
+        body.starry-night::before { opacity: 0.5; }
+
+        @keyframes twinkle { from { opacity: 0.2; transform: translateY(0); } to { opacity: 0.5; transform: translateY(-20px); } }
+
+        * { box-sizing: border-box; font-family: 'Pretendard', sans-serif; letter-spacing: -0.03em; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; padding: 0; background: var(--bg-main); color: var(--text-main); font-size: 14px; line-height: 1.6; overflow: hidden; height: 100vh; transition: background 1.5s ease, color 0.8s ease; }
+
+        .fixed-header { 
+            position: fixed; top: 0; left: 0; right: 0; 
+            background: var(--glass); 
+            backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%); 
+            z-index: 1000; padding: env(safe-area-inset-top, 20px) 22px 18px; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        #health-check { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--status-green); z-index: 2001; transition: 0.3s; width: 0%; }
+        .network-badge { font-size: 9px; font-weight: 950; color: #fff; padding: 2px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; }
+        .online-mode { background: var(--status-green); box-shadow: 0 0 10px var(--status-green); }
+        .offline-mode { background: var(--status-red); box-shadow: 0 0 10px var(--status-red); }
+        
+        .time-bar { display: flex; justify-content: space-between; margin-bottom: 12px; padding: 8px 14px; background: rgba(128,128,128,0.06); border-radius: 12px; align-items: center; }
+        .time-item { font-size: 10px; font-weight: 700; color: var(--text-sub); }
+        .time-item span { color: var(--point-coral); margin-left: 4px; font-weight: 800; }
+        
+        .unified-bar { 
+            text-align: center; font-size: 11.5px; font-weight: 900; color: var(--point-coral); 
+            background: rgba(0, 191, 165, 0.08); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+            letter-spacing: 0.02em; border: 1px solid rgba(0, 191, 165, 0.15);
+            display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+        }
+
+        .weather-hero { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .w-left { font-size: 38px; filter: drop-shadow(0 0 12px rgba(0, 191, 165, 0.4)); }
+        .w-center .temp { font-size: 40px; color: var(--text-main); font-weight: 900; line-height: 1; letter-spacing: -1.5px; }
+        .w-center .feels-like { font-size: 11px; color: var(--point-coral); margin-top: 4px; font-weight: 700; }
+        
+        .dday-badge { 
+            font-size: 10px; font-weight: 950; color: #fff; 
+            width: 58px; height: 52px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--hot-pink); 
+            clip-path: path('M29 9.5c-4.5-9-21-7-21 6 0 8.5 15 18.5 21 25 6-6.5 21-16.5 21-25 0-13-16.5-15-21-6z');
+            transform-origin: center;
+            padding-bottom: 6px; 
+            line-height: 1;
+        }
+        
+        .dday-excitement { animation: heartbeat 1.5s ease-in-out infinite; }
+        @keyframes heartbeat {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px var(--hot-pink)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 15px var(--hot-pink)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--hot-pink)); }
+        }
+
+        .weather-extra { display: flex; justify-content: space-between; padding: 12px 8px; background: rgba(128,128,128,0.04); border-radius: 18px; margin-bottom: 12px; border: 1px solid rgba(128,128,128,0.05); }
+        .ex-item { text-align: center; flex: 1; border-right: 1px solid rgba(128,128,128,0.1); }
+        .ex-item:last-child { border-right: none; }
+        .ex-label { font-size: 8px; color: var(--text-sub); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .ex-val { font-size: 10px; color: var(--text-main); font-weight: 800; }
+
+        .tab-group { display: flex; gap: 10px; }
+        .tab-btn { flex: 1; background: rgba(128,128,128,0.06); border: none; color: var(--text-sub); padding: 14px 0; border-radius: 14px; font-size: 13px; font-weight: 800; transition: var(--transition); }
+        .tab-btn.active { background: var(--point-coral); color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 191, 165, 0.3); }
+
+        .scroll-container { height: 100vh; overflow-y: auto; padding: 430px 0 100px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .tab-content { display: none; animation: slideUp 0.6s var(--smooth-ease); }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .padding-wrap { padding: 0 22px; }
+        .section-label { font-size: 12px; font-weight: 900; color: var(--point-coral); margin: 32px 0 18px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 0.1em; }
+        .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, rgba(0, 191, 165, 0.2), transparent); margin-left: 15px; }
+
+        .ticket-card, .hotel-detail-card, .group-card { 
+            background: var(--card-white); border-radius: 24px; margin-bottom: 20px; 
+            box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.08); 
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: var(--transition); 
+        }
+        
+        .ticket-top { padding: 24px; border-bottom: 2px dashed rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .ticket-route { font-size: 24px; font-weight: 950; color: var(--point-coral); letter-spacing: -0.5px; }
+        .ticket-pnr { font-size: 10px; font-weight: 900; color: #FFFFFF; background: var(--point-coral); padding: 6px 12px; border-radius: 10px; }
+        .ticket-mid { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .info-box { font-size: 10px; color: var(--text-sub); font-weight: 700; }
+        .info-box strong { display: block; font-size: 16px; color: var(--text-main); margin-top: 6px; font-weight: 900; }
+        .baggage-section { background: rgba(0, 191, 165, 0.03); padding: 20px 24px; border-top: 1px solid rgba(0,0,0,0.05); font-size: 12px; color: var(--text-sub); border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+
+        .hotel-name { font-size: 20px; font-weight: 900; color: var(--point-coral); margin-bottom: 8px; padding: 24px 24px 0; }
+        .hotel-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid rgba(0,0,0,0.05); padding: 20px 24px 24px; }
+        .h-box strong { display: block; color: var(--point-coral); font-size: 15px; margin-top: 5px; font-weight: 900; }
+        .stay-tip-badge { font-size: 9px; font-weight: 900; padding: 5px 10px; border-radius: 10px; display: inline-block; margin-right: 8px; margin-top: 12px; }
+        .tip-active { background: rgba(0, 191, 165, 0.15); color: #00BFA5; border: 1px solid rgba(0, 191, 165, 0.2); }
+        .tip-inactive { background: rgba(0, 0, 0, 0.08); color: var(--text-sub); }
+
+        .group-header { padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .group-title { font-size: 16px; font-weight: 900; }
+        .badge { display: inline-block; padding: 5px 10px; background: rgba(0, 191, 165, 0.1); border-radius: 8px; color: var(--point-coral); font-size: 9px; font-weight: 900; margin-bottom: 8px; }
+
+        .fab-calc { position: fixed; bottom: 35px; right: 25px; width: 55px; height: 55px; background: var(--point-coral); color: #FFFFFF; border-radius: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(0, 191, 165, 0.4); z-index: 1500; font-size: 22px; border: none; transition: var(--transition); }
+        
+        #calc-modal { position: fixed; bottom: 110px; right: 22px; left: 22px; background: var(--card-white); border-radius: 28px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.1); z-index: 1400; display: none; border: 1px solid rgba(0, 191, 165, 0.1); backdrop-filter: blur(25px); }
+        #calc-modal.open { display: block; animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        .side-panel { position: fixed; top: 0; right: -100%; width: 100%; height: 100%; background: var(--bg-main); z-index: 2000; transition: 0.6s var(--smooth-ease); padding: env(safe-area-inset-top, 50px) 20px 50px; overflow-y: auto; }
+        .side-panel.open { right: 0; }
+        
+        .tl-content { 
+            background: #2C2C2E !important; 
+            padding: 20px; 
+            border-radius: 22px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            position: relative; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            color: #F8FAFC !important; 
+        }
+        
+        .tl-content .biz-status { position: absolute; top: 20px; right: 20px; font-size: 9px; font-weight: 900; padding: 4px 10px; border-radius: 8px; text-transform: uppercase; }
+        .tl-content .biz-open { background: rgba(52, 199, 89, 0.2); color: #34C759; border: 1px solid rgba(52, 199, 89, 0.3); }
+        .tl-content .biz-closed { background: rgba(255, 59, 48, 0.15); color: #FF3B30; border: 1px solid rgba(255, 59, 48, 0.2); }
+        .tl-content .tl-time { font-size: 11px; font-weight: 800; color: var(--point-coral); margin-bottom: 8px; display: block; }
+        .tl-content .tl-title { font-weight: 950; font-size: 16px; color: #FFFFFF; padding-right: 75px; line-height: 1.4; }
+        .tl-content .tl-desc { font-size: 12.5px; color: #D1D1D6; margin-top: 10px; line-height: 1.7; font-weight: 500; }
+    </style>
+</head>
+<body id="body-main">
+    <div id="health-check"></div>
+    
+    <header id="dynamic-header" class="fixed-header">
+        <div class="time-bar">
+            <div class="time-item">SEOUL <span><span id="time-kor">--:--</span></span></div>
+            <div id="network-status" class="network-badge online-mode">ONLINE</div>
+            <div class="time-item">OSAKA <span><span id="time-osa">--:--</span></span></div>
+        </div>
+        <div id="live-timer" class="unified-bar">여행이 곧 시작됩니다! ✈️</div>
+        <div class="weather-hero">
+            <div id="w-icon" class="w-left">☀️</div>
+            <div class="w-center">
+                <div id="w-temp" class="temp">--°</div>
+                <div id="w-feels" class="feels-like">FEELS --°</div>
+            </div>
+            <div class="w-right"><div id="dday-badge" class="dday-badge">D-DAY</div></div>
+        </div>
+        <div id="outfit-bar" class="unified-bar"><span>👕</span><span id="outfit-text">분석 중...</span></div>
+        <div class="weather-extra">
+            <div class="ex-item"><div class="ex-label">Wind</div><div id="w-wind" class="ex-val">--</div></div>
+            <div class="ex-item"><div class="ex-label">Rain</div><div id="w-pop" class="ex-val">--</div></div>
+            <div class="ex-item"><div class="ex-label">Humid</div><div id="w-hum" class="ex-val">--</div></div>
+            <div class="ex-item"><div class="ex-label">Sunrise</div><div id="w-sunrise" class="ex-val">--:--</div></div>
+            <div class="ex-item"><div class="ex-label">Sunset</div><div id="w-sunset" class="ex-val">--:--</div></div>
+        </div>
+        <div class="tab-group">
+            <button id="btn-info" class="tab-btn active" onclick="showTab('info')">정보</button>
+            <button id="btn-plan" class="tab-btn" onclick="showTab('plan')">일정</button>
+            <button id="btn-docs" class="tab-btn" onclick="showTab('docs')">문서</button>
+        </div>
+    </header>
+
+    <main id="main-scroll" class="scroll-container">
+        <div id="info" class="tab-content active">
+            <div class="padding-wrap">
+                <div class="section-label" style="margin-top:10px;">DEPARTURE FLIGHT</div>
+                <div class="ticket-card">
+                    <div class="ticket-top"><div class="ticket-route">GMP ✈ KIX</div><div class="ticket-pnr">RES-KE2117</div></div>
+                    <div class="ticket-mid">
+                        <div class="info-box">출발시간<strong>02.26 09:00</strong></div>
+                        <div class="info-box">도착예정<strong>02.26 10:45</strong></div>
+                        <div class="info-box">편명<strong>대한항공 KE2117</strong></div>
+                    </div>
+                    <div class="baggage-section">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>무료 위탁 수하물</span><strong>23kg</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span>기내 휴대 수하물</span><strong>10kg</strong></div>
+                    </div>
+                </div>
+                <div class="section-label">RETURN FLIGHT</div>
+                <div class="ticket-card">
+                    <div class="ticket-top"><div class="ticket-route">KIX ✈ GMP</div><div class="ticket-pnr">RES-KE2120</div></div>
+                    <div class="ticket-mid">
+                        <div class="info-box">출발시간<strong>03.01 19:55</strong></div>
+                        <div class="info-box">도착예정<strong>03.01 21:50</strong></div>
+                        <div class="info-box">편명<strong>대한항공 KE2120</strong></div>
+                    </div>
+                    <div class="baggage-section">
+                         <div style="display:flex; justify-content:space-between;"><span>무료 위탁 수하물</span><strong>23kg</strong></div>
+                    </div>
+                </div>
+                <div class="section-label">ACCOMMODATION</div>
+                <div class="hotel-detail-card">
+                    <div class="hotel-name">도미 인 프리미엄 난바</div>
+                    <div style="font-size:11px; color:var(--text-sub); margin-bottom:12px; padding:0 24px;">2-14-23 Shimanouchi, Chuo-Ku, Osaka, Japan</div>
+                    <div id="hotel-status-badges" style="padding:0 24px 12px;"></div>
+                    <div class="hotel-info-grid">
+                        <div class="h-box">체크인<strong>15:00</strong></div>
+                        <div class="h-box">체크아웃<strong>11:00</strong></div>
+                        <div class="h-box">대욕장<strong>2층 (15:00~10:00)</strong></div>
+                        <div class="h-box">야식<strong>요나키소바 (무료)</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="plan" class="tab-content"><div class="padding-wrap"><div class="section-label" style="margin-top:10px;">TRAVEL TIMELINE</div><div id="plan-container"></div></div></div>
+        <div id="docs" class="tab-content">
+            <div class="padding-wrap">
+                <div class="section-label" style="margin-top:10px;">TRAVEL DOCUMENTS</div>
+                <div class="group-card" id="card-docs">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div><span class="badge">E-DOCS</span><div class="group-title">오사카 여행 서류함</div></div>
+                        <div class="arrow">〉</div>
+                    </div>
+                    <div id="docs-list" class="group-body" style="max-height:0; opacity:0; overflow:hidden; transition:0.5s;"><div class="group-body-inner" style="padding:10px 20px 20px;">로딩 중...</div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button id="fab" class="fab-calc" onclick="toggleCalc()">¥</button>
+    <div id="calc-modal">
+        <div class="calc-display">
+            <input type="text" id="jpy-input" class="calc-input" placeholder="0 JPY" oninput="manualInput(this)" style="border:none; background:rgba(0, 191, 165, 0.05); border-radius:18px; font-size:26px; width:100%; padding:18px; text-align:right; font-weight:900; outline:none; color:var(--point-coral); margin-bottom:14px;">
+            <div id="krw-res" class="calc-res" style="color:var(--point-coral); font-size:20px; font-weight:800; text-align:right; margin-bottom:24px;">≒ 0 KRW</div>
+        </div>
+        <div class="calc-grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <button class="c-btn" onclick="addJpy(1000)" style="background:rgba(0,0,0,0.04); border:none; padding:16px; border-radius:18px; font-weight:800; color:var(--text-main);">+1,000</button>
+            <button class="c-btn" onclick="addJpy(5000)" style="background:rgba(0,0,0,0.04); border:none; padding:16px; border-radius:18px; font-weight:800; color:var(--text-main);">+5,000</button>
+            <button class="c-btn" onclick="resetCalc()" style="background:rgba(0,0,0,0.04); border:none; padding:16px; border-radius:18px; font-weight:800; color:var(--status-red);">AC</button>
+        </div>
+    </div>
+
+    <div id="panel-overlay" onclick="closeDayPanel()" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1999; display:none; backdrop-filter:blur(5px);"></div>
+    <div id="day-panel" class="side-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:35px;">
+            <div id="panel-day-title" style="font-size:26px; font-weight:950; color:var(--point-coral); line-height:1.2;">DAY</div>
+            <button style="background:rgba(0, 0, 0, 0.05); border:none; width:44px; height:44px; border-radius:22px; font-size:22px; color:var(--text-main);" onclick="closeDayPanel()">×</button>
+        </div>
+        <div id="sub-plan-list" style="position:relative; padding:10px 0;"></div>
+    </div>
+
+    <script>
+        const SPREADSHEET_ID = "1WFHXymVsU9nFj0_6w-xpFL85GCWH5s6hya9TunzU3QY";
+        let scheduleData = JSON.parse(localStorage.getItem('cached_plan_obj')) || {};
+
+        function updateTheme() {
+            const now = new Date();
+            const osaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+            const hour = osaTime.getHours();
+            const body = document.getElementById('body-main');
+            if (hour >= 18 || hour < 6) {
+                if (!body.classList.contains('starry-night')) { body.classList.remove('french-chic'); body.classList.add('starry-night'); }
+            } else {
+                if (!body.classList.contains('french-chic')) { body.classList.remove('starry-night'); body.classList.add('french-chic'); }
+            }
+        }
+
+        function updateNetworkStatus() {
+            const badge = document.getElementById('network-status');
+            if (badge) {
+                if (navigator.onLine) { badge.innerText = "ONLINE"; badge.className = "network-badge online-mode"; }
+                else { badge.innerText = "OFFLINE"; badge.className = "network-badge offline-mode"; }
+            }
+        }
+        window.addEventListener('online', updateNetworkStatus);
+        window.addEventListener('offline', updateNetworkStatus);
+
+        function updateLiveTimer() {
+            const arrival = new Date("2026-02-26T10:45:00+09:00");
+            const now = new Date();
+            const diff = now - arrival;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+                document.getElementById('live-timer').innerText = `함께한 지 ${days}일 ${hours}시간 ${mins}분 ${secs}초 째 ✨`;
+            } else { document.getElementById('live-timer').innerText = "오사카 여행이 곧 시작됩니다! ✈️"; }
+        }
+
+        function triggerHaptic(type = 'light') { if (navigator.vibrate) navigator.vibrate(type === 'light' ? 15 : 40); }
+        
+        function adjustMainPadding() { 
+            const header = document.getElementById('dynamic-header');
+            if(header) document.getElementById('main-scroll').style.paddingTop = (header.offsetHeight + 18) + "px"; 
+        }
+
+        function updateStayTips() {
+            const now = new Date();
+            const osaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+            const hhmm = osaTime.getHours() * 100 + osaTime.getMinutes();
+            let breakfast = (hhmm >= 700 && hhmm <= 930) ? '<span class="stay-tip-badge tip-active">🍳 조식 가능</span>' : '<span class="stay-tip-badge tip-inactive">🍳 조식 마감</span>';
+            let spa = (hhmm >= 1500 || hhmm <= 1000) ? '<span class="stay-tip-badge tip-active">♨️ 대욕장 운영</span>' : '<span class="stay-tip-badge tip-inactive">♨️ 대욕장 점검</span>';
+            const badgeArea = document.getElementById('hotel-status-badges');
+            if(badgeArea) badgeArea.innerHTML = breakfast + spa;
+        }
+
+        function initDday() {
+            const target = new Date("2026-02-26T00:00:00+09:00");
+            const diff = target - new Date();
+            const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            const badge = document.getElementById('dday-badge');
+            if(badge) {
+                badge.innerText = days > 0 ? `D-${days}` : (days === 0 ? "D-DAY" : `D+${Math.abs(days)}`);
+                if (days >= 0 && days <= 7) badge.classList.add('dday-excitement');
+            }
+        }
+
+        function showTab(t) {
+            triggerHaptic('light');
+            document.querySelectorAll('.tab-content, .tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(t).classList.add('active');
+            document.getElementById('btn-' + t).classList.add('active');
+            closeDayPanel();
+            if(t === 'plan') syncPlan(); 
+            if(t === 'docs') syncDocs(); 
+        }
+
+        function toggleGroup(header) {
+            triggerHaptic('light');
+            const card = header.closest('.group-card');
+            const body = card.querySelector('.group-body');
+            if (body.style.maxHeight === "0px" || !body.style.maxHeight) { 
+                body.style.maxHeight = body.scrollHeight + "px"; body.style.opacity = "1"; 
+            } else { 
+                body.style.maxHeight = "0px"; body.style.opacity = "0"; 
+            }
+            setTimeout(adjustMainPadding, 500);
+        }
+
+        function toggleCalc() { triggerHaptic('medium'); document.getElementById('calc-modal').classList.toggle('open'); }
+
+        async function fetchSheet(name) {
+            try { 
+                const res = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${name}`); 
+                const text = await res.text();
+                localStorage.setItem(`cached_${name}`, text);
+                return text;
+            } catch(e) { return localStorage.getItem(`cached_${name}`); }
+        }
+
+        async function syncPlan() {
+            const csv = await fetchSheet("Sheet1"); if(!csv) return;
+            const rows = csv.split(/\r?\n/).map(r => r.split(',').map(c => c.replace(/"/g, '').trim()));
+            const data = {};
+            for (let i = 1; i < rows.length; i++) {
+                const [day, main, sub, time, title, desc] = rows[i];
+                if (!day) continue;
+                if (!data[day]) data[day] = { dayNum: day, main, sub, items: [] };
+                data[day].items.push({ time, title, desc });
+            }
+            scheduleData = data;
+            localStorage.setItem('cached_plan_obj', JSON.stringify(data));
+            renderPlan();
+        }
+
+        function renderPlan() {
+            const container = document.getElementById('plan-container');
+            if(container) {
+                container.innerHTML = Object.keys(scheduleData).sort().map(day => `
+                    <div class="group-card" onclick="openDayPanel('${day}')">
+                        <div class="group-header">
+                            <div><span class="badge">DAY ${scheduleData[day].dayNum}</span><div class="group-title">${scheduleData[day].main}</div><div style="font-size:10px; color:var(--text-sub); margin-top:4px;">${scheduleData[day].sub}</div></div>
+                            <div class="arrow" style="color:var(--point-coral); font-weight:bold;">〉</div>
+                        </div>
+                    </div>`).join('');
+            }
+        }
+
+        async function syncDocs() {
+            const dCsv = await fetchSheet("DOCS");
+            if(dCsv) {
+                const rows = dCsv.split(/\r?\n/).map(r => r.split(',').map(c => c.replace(/"/g, '').trim()));
+                const inner = document.querySelector('#docs-list .group-body-inner');
+                if(inner) {
+                    inner.innerHTML = rows.slice(1).map(r => {
+                        if(!r[1]) return "";
+                        return `<div onclick="window.open('${r[1]}', '_blank')" style="display:flex; justify-content:space-between; padding:18px; background:rgba(0,0,0,0.03); border-radius:15px; margin-bottom:10px; border:1px solid rgba(0,0,0,0.05); align-items:center;"><div style="display:flex; gap:12px; align-items:center;"><span>📄</span><span style="font-weight:750; font-size:14px;">${r[0]}</span></div><div style="background:var(--point-coral); color:#FFFFFF; font-size:10px; font-weight:900; padding:6px 12px; border-radius:10px;">열기 〉</div></div>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function openDayPanel(day) {
+            triggerHaptic('light');
+            const d = scheduleData[day];
+            const now = new Date();
+            const osaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+            const currentHHMM = osaTime.getHours() * 100 + osaTime.getMinutes();
+            document.getElementById('panel-day-title').innerHTML = `DAY ${d.dayNum}<br><span style="color:var(--point-coral); font-size:18px;">${d.main}</span>`;
+            document.getElementById('sub-plan-list').innerHTML = d.items.map(item => {
+                const bizMatch = item.desc.match(/영업:(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/);
+                let bizStatusHtml = ''; let cleanDesc = item.desc;
+                if (bizMatch) {
+                    const s = bizMatch[1].split(':'); const e = bizMatch[2].split(':');
+                    const startVal = parseInt(s[0]) * 100 + parseInt(s[1]);
+                    const endVal = parseInt(e[0]) * 100 + parseInt(e[1]);
+                    const isOpen = (currentHHMM >= startVal && currentHHMM <= endVal);
+                    bizStatusHtml = isOpen ? '<div class="biz-status biz-open">영업 중</div>' : '<div class="biz-status biz-closed">영업 종료</div>';
+                    cleanDesc = cleanDesc.replace(/\(영업:\d{1,2}:\d{2}-\d{1,2}:\d{2}\)|영업:\d{1,2}:\d{2}-\d{1,2}:\d{2}/g, '').trim();
+                }
+                return `<div style="position:relative; padding-left:35px; padding-bottom:35px;"><div style="position:absolute; left:6px; top:22px; bottom:0; width:1.5px; background:rgba(0,0,0,0.1);"></div><div style="position:absolute; left:0; top:8px; width:12px; height:12px; border-radius:50%; background:var(--point-coral); box-shadow:0 0 12px var(--point-coral);"></div><div class="tl-content">${bizStatusHtml}<span class="tl-time">${item.time}</span><div class="tl-title">${item.title}</div><div class="tl-desc">${cleanDesc.replace(/\n/g, '<br>')}</div></div></div>`;
+            }).join('');
+            document.getElementById('day-panel').classList.add('open'); 
+            document.getElementById('panel-overlay').style.display = 'block';
+        }
+
+        function closeDayPanel() { document.getElementById('day-panel').classList.remove('open'); document.getElementById('panel-overlay').style.display = 'none'; }
+        
+        let currentJpy = 0;
+        function updateUI() {
+            document.getElementById('jpy-input').value = currentJpy > 0 ? currentJpy.toLocaleString() : "";
+            document.getElementById('krw-res').innerText = "≒ " + Math.round(currentJpy * 9.1).toLocaleString() + " KRW";
+        }
+        function manualInput(el) { currentJpy = parseInt(el.value.replace(/[^0-9]/g, "")) || 0; updateUI(); }
+        function addJpy(v) { currentJpy += v; updateUI(); }
+        function resetCalc() { currentJpy = 0; updateUI(); }
+
+        function updateClocks() {
+            const now = new Date();
+            document.getElementById('time-kor').innerText = now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+            document.getElementById('time-osa').innerText = now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Tokyo' });
+            updateStayTips(); updateLiveTimer(); updateTheme();
+        }
+        setInterval(updateClocks, 1000);
+
+        async function getW() {
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=34.6937&longitude=135.5023&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=sunrise,sunset,precipitation_probability_max&timezone=auto');
+                const d = await res.json();
+                const temp = Math.round(d.current.temperature_2m);
+                document.getElementById('w-temp').innerText = temp + "°";
+                document.getElementById('w-feels').innerText = "FEELS " + Math.round(d.current.apparent_temperature) + "°";
+                document.getElementById('w-wind').innerText = Math.round(d.current.wind_speed_10m) + "m/s";
+                document.getElementById('w-pop').innerText = d.daily.precipitation_probability_max[0] + "%";
+                document.getElementById('w-hum').innerText = d.current.relative_humidity_2m + "%";
+                document.getElementById('w-sunrise').innerText = new Date(d.daily.sunrise[0]).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Tokyo'});
+                document.getElementById('w-sunset').innerText = new Date(d.daily.sunset[0]).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Tokyo'});
+                document.getElementById('outfit-text').innerText = temp <= 10 ? "쌀쌀한 날씨입니다. 코트나 경량 패딩이 필요합니다." : "활동하기 좋은 날씨입니다. 가벼운 외투를 챙기세요.";
+                adjustMainPadding();
+            } catch(e) {}
+        }
+
+        window.onload = () => { 
+            updateNetworkStatus(); 
+            if(Object.keys(scheduleData).length > 0) renderPlan();
+            getW(); updateClocks(); initDday(); showTab('info'); adjustMainPadding(); 
+        };
+        window.onresize = adjustMainPadding;
+    </script>
+</body>
+</html>
